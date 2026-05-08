@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 min-h-screen flex flex-col">
+
+    <!-- ✅ ESTRUCTURA SEMÁNTICA: HEADER -->
+    <header class="bg-primary text-white py-6 shadow-md">
+        <div class="container mx-auto px-4">
+            <h1 class="text-[clamp(1.5rem,3vw,2.2rem)] font-bold text-center flex items-center justify-center gap-2">
+                <i class="fa fa-user-circle-o"></i>
+                Crear Cuenta
+            </h1>
+            <p class="text-center text-blue-100 text-sm md:text-base">Únete a nuestra comunidad en pocos pasos</p>
+        </div>
+    </header>
+
+    <!-- ✅ ESTRUCTURA SEMÁNTICA: MAIN -->
+    <main class="container mx-auto px-4 py-8 flex-grow">
+        <div class="max-w-lg mx-auto bg-white rounded-2xl shadow-xl p-6 md:p-8 transition-all duration-300 hover:shadow-2xl">
+            
+            <!-- ✅ IMAGEN DE PERFIL -->
+            <div class="flex flex-col items-center mb-8">
+                <div class="relative group">
+                    <img id="previewImg" src="https://picsum.photos/id/1005/150/150" 
+                         alt="Foto de perfil" 
+                         class="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover border-4 border-primary/20 shadow-md transition-all duration-300 group-hover:scale-105">
+                    <label for="fotoPerfil" class="absolute bottom-1 right-1 bg-primary text-white p-2 rounded-full cursor-pointer shadow-lg hover:bg-primary/90 transition">
+                        <i class="fa fa-camera"></i>
+                    </label>
+                    <input type="file" id="fotoPerfil" accept="image/*" class="hidden" onchange="cambiarImagen(event)">
+                </div>
+                <p class="text-sm text-gray-500 mt-3">Haz clic en el ícono para cambiar tu foto</p>
+            </div>
+
+            <!-- FORMULARIO -->
+            <form id="formRegistro" class="space-y-5">
+                
+                <!-- Nombre Completo -->
+                <div>
+                    <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">Nombre Completo</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa fa-user"></i></span>
+                        <input type="text" id="nombre" required 
+                               class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition"
+                               placeholder="Ej. María López">
+                    </div>
+                </div>
+
+                <!-- Correo Electrónico -->
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa fa-envelope"></i></span>
+                        <input type="email" id="email" required 
+                               class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition"
+                               placeholder="tucorreo@ejemplo.com">
+                    </div>
+                </div>
+
+                <!-- ✅ VALIDACIÓN CONTRASEÑA (mín 8 caracteres) -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa fa-lock"></i></span>
+                        <input type="password" id="password" required minlength="8" 
+                               class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition"
+                               placeholder="Mínimo 8 caracteres">
+                    </div>
+                    <p id="textoPass" class="text-xs mt-1 text-gray-500">Debe tener al menos 8 caracteres.</p>
+                </div>
+
+                <!-- ✅ SELECTOR FECHA NACIMIENTO -->
+                <div>
+                    <label for="fechaNac" class="block text-sm font-medium text-gray-700 mb-1">Fecha de Nacimiento</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa fa-calendar"></i></span>
+                        <input type="date" id="fechaNac" required 
+                               class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition">
+                    </div>
+                </div>
+
+                <!-- ✅ SELECTOR COLOR FAVORITO -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Color Favorito</label>
+                    <div class="flex items-center gap-3">
+                        <input type="color" id="colorFav" value="#165DFF" 
+                               class="w-14 h-14 rounded cursor-pointer border-0 shadow-sm">
+                        <span id="valorColor" class="text-gray-700 font-mono text-sm">#165DFF</span>
+                    </div>
+                </div>
+
+                <!-- ✅ DATALIST PARA PAÍSES -->
+                <div>
+                    <label for="pais" class="block text-sm font-medium text-gray-700 mb-1">País de Residencia</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa fa-globe"></i></span>
+                        <input list="listaPaises" id="pais" required 
+                               class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition"
+                               placeholder="Selecciona o escribe tu país">
+                        <datalist id="listaPaises">
+                            <option value="Argentina">
+                            <option value="Bolivia">
+                            <option value="Brasil">
+                            <option value="Chile">
+                            <option value="Colombia">
+                            <option value="Ecuador">
+                            <option value="España">
+                            <option value="Estados Unidos">
+                            <option value="México">
+                            <option value="Paraguay">
+                            <option value="Perú">
+                            <option value="Uruguay">
+                            <option value="Venezuela">
+                        </datalist>
+                    </div>
+                </div>
+
+                <!-- Botón Enviar -->
+                <div class="pt-4">
+                    <button type="submit" 
+                            class="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 px-4 rounded-lg transition-all transform hover:scale-[1.02] active:scale-[0.98] shadow-md hover:shadow-lg">
+                        <i class="fa fa-paper-plane mr-2"></i> Registrar Cuenta
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- ✅ ESTRUCTURA SEMÁNTICA: FOOTER -->
+    <footer class="bg-gray-800 text-gray-300 py-6 mt-10">
+        <div class="container mx-auto px-4 text-center text-sm">
+            <p>&copy; 2026 Registro de Usuario | Todos los derechos reservados</p>
+            <p class="text-gray-500 mt-1">Diseño responsivo y validado</p>
+        </div>
+    </footer>
+
+    <script>
+        // ✅ Función para cambiar imagen de perfil
+        function cambiarImagen(event) {
+            const archivo = event.target.files[0];
+            if (archivo) {
+                const lector = new FileReader();
+                lector.onload = function(e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                }
+                lector.readAsDataURL(archivo);
+            }
+        }
+
+        // ✅ Mostrar código de color seleccionado
+        const colorInput = document.getElementById('colorFav');
+        const colorValor = document.getElementById('valorColor');
+        colorInput.addEventListener('input', function() {
+            colorValor.textContent = this.value.toUpperCase();
+        });
+
+        // ✅ Validación visual de contraseña
+        const passInput = document.getElementById('password');
+        const textoPass = document.getElementById('textoPass');
+        passInput.addEventListener('input', function() {
+            if(this.value.length >= 8) {
+                textoPass.textContent = '✅ Contraseña válida';
+                textoPass.className = 'text-xs mt-1 text-green-600';
+            } else {
+                textoPass.textContent = '❌ Debe tener al menos 8 caracteres';
+                textoPass.className = 'text-xs mt-1 text-red-500';
+            }
+        });
+
+        // ✅ Envío del formulario
+        document.getElementById('formRegistro').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ ¡Registro completado con éxito! Tus datos han sido enviados.');
+            this.reset();
+            document.getElementById('previewImg').src = 'https://picsum.photos/id/1005/150/150';
+            colorValor.textContent = '#165DFF';
+            textoPass.textContent = 'Debe tener al menos 8 caracteres.';
+            textoPass.className = 'text-xs mt-1 text-gray-500';
+        });
+    </script>
+
+</body>
+                  </html>
+                  
